@@ -1,0 +1,129 @@
+\newpage
+\section*{Assumption record $\cdot$ Prices and fixed points}
+\textbf{Market fields.} $n$ is natural. The functions $m,r,v$ are real sequences. The fields \code{positive}, \code{reserve} and \code{value} impose positive mass and weak monotonicity of both schedules. Only indices $1$ through $n$ trade. Arbitrary admissible data extend to the left and right by repetition.
+\par\medskip\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}L{.253\linewidth}L{.258\linewidth}L{.411\linewidth}@{}}
+\toprule \textbf{Basis and Lean name} & \textbf{Inputs or conditions} & \textbf{Content} \\ \midrule
+\textcolor{teal}{\textbf{A}}\,\code{Market} & Ordered finite types & Positive masses and weakly increasing reserves and values \\
+\textcolor{teal}{\textbf{M}}\,\code{total} & Function and prefix & Mass-weighted sum over positive indices \\
+\textcolor{teal}{\textbf{M}}\,\code{mass} & Prefix & Cumulative weight without normalization \\
+\textcolor{teal}{\textbf{A}}\,\code{price} & Positive prefix in economic use & Competitive mean of buyer values \\
+\textcolor{teal}{\textbf{T}}\,\code{massPos} & Positive prefix & Denominator is strictly positive \\
+\textcolor{teal}{\textbf{T}}\,\code{cash} & Positive prefix & Revenue equals price times mass \\
+\textcolor{teal}{\textbf{T}}\,\code{priceCap} & Positive prefix & Last value bounds the mean \\
+\textcolor{teal}{\textbf{T}}\,\code{priceMono} & Positive j at most k & Mean increases weakly with inclusion \\
+\textcolor{teal}{\textbf{A}}\,\code{Accept} & Current i and target j & Zero always allowed, otherwise positive i and weak price test \\
+\textcolor{teal}{\textbf{M}}\,\code{viable} & Prefix i & Top seller accepts the prefix price, or i is zero \\
+\textcolor{teal}{\textbf{M}}\,\code{step} & Current prefix & Largest affordable index at most n \\
+\textcolor{teal}{\textbf{M}}\,\code{best} & Whole market & Largest viable prefix at most n \\
+\textcolor{teal}{\textbf{T}}\,\code{stepBound} & Any input & Supply cannot exceed population \\
+\textcolor{teal}{\textbf{T}}\,\code{threshold} & Target j at most n & Membership equals the acceptance test \\
+\textcolor{teal}{\textbf{T}}\,\code{stepMono} & Ordered inputs & Repricing preserves their order \\
+\textcolor{teal}{\textbf{T}}\,\code{fixedTest} & Prefix i at most n & Viability and rejection of next seller if present \\
+\textcolor{teal}{\textbf{T}}\,\code{bestSpec} & Whole market & Feasibility, viability and maximality \\
+\textcolor{teal}{\textbf{T}}\,\code{greatestFixed} & Whole market & Largest viable prefix is greatest fixed point \\
+\textcolor{teal}{\textbf{T}}\,\code{collapse} & Whole market & Every nonempty prefix fails strictly \\
+\textcolor{teal}{\textbf{T}}\,\code{full} & Positive n & Last seller accepts full mean \\
+\textcolor{teal}{\textbf{T}}\,\code{partialTrade} & Positive n & Some prefix viable and full prefix fails \\
+\bottomrule\end{tabular}\par\normalsize\medskip
+\keynote{Akerlof1970}
+\newpage
+\section*{Assumption record $\cdot$ Dynamics and attainment}
+\textbf{Timing.} A round updates the whole prefix at once. A path counts edges, so a path of zero edges still has one vertex. All vertices strictly exceed $g$. The depth counts strict changes and excludes the final confirmation of stability.
+\par\medskip\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}L{.253\linewidth}L{.258\linewidth}L{.411\linewidth}@{}}
+\toprule \textbf{Basis and Lean name} & \textbf{Inputs or conditions} & \textbf{Content} \\ \midrule
+\textcolor{teal}{\textbf{M}}\,\code{orbit} & Round t & Start from all sellers and reprice \\
+\textcolor{teal}{\textbf{T}}\,\code{bracket} & Any t & Iterates remain between best and n \\
+\textcolor{teal}{\textbf{T}}\,\code{drop} & Best below i at most n & Strict decline above the greatest fixed point \\
+\textcolor{teal}{\textbf{T}}\,\code{stays} & At best at t, k at least t & Persistence through round k \\
+\textcolor{teal}{\textbf{T}}\,\code{timeBound} & Any t & Already stable or at least t deletions \\
+\textcolor{teal}{\textbf{T}}\,\code{ends} & Whole market & Population less survivors suffices \\
+\textcolor{teal}{\textbf{M}}\,\code{depth} & Whole market & First time at the selected prefix \\
+\textcolor{teal}{\textbf{T}}\,\code{deadline} & Any t & Time bound exactly when best reached \\
+\textcolor{teal}{\textbf{T}}\,\code{depthBound} & Whole market & Depth bounded by excluded count \\
+\textcolor{teal}{\textbf{M}}\,\code{Path} & Length t and endpoint j & Decreasing affordability edges above best \\
+\textcolor{teal}{\textbf{T}}\,\code{pathTest} & Any t and j & Reachable endpoints fill the remaining interval \\
+\textcolor{teal}{\textbf{T}}\,\code{exactDepth} & Any t & A path with t edges exists exactly before depth \\
+\textcolor{teal}{\textbf{T}}\,\code{oneAtATime} & Unit drops above best to n & Attainment of the excluded-count bound \\
+\textcolor{teal}{\textbf{M}}\,\code{staircase} & Any natural size & Unit weights and a linear value schedule \\
+\textcolor{teal}{\textbf{T}}\,\code{stairPrice} & Positive prefix & Mean equals index less one half \\
+\textcolor{teal}{\textbf{T}}\,\code{sharpDepth} & Any natural size & Total collapse in exactly n rounds \\
+\bottomrule\end{tabular}\par\normalsize\medskip
+\keynote{Akerlof1970}
+\newpage
+\section*{Assumption record $\cdot$ Surplus and sharpness}
+\textbf{Accounting.} Population weights need not sum to one. Welfare is aggregate transferable surplus. A full-information planner can choose each trade independently. The negative part allows seller costs above buyer values. No subsidy or inventory cost appears in the budget.
+\par\medskip\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}L{.253\linewidth}L{.258\linewidth}L{.411\linewidth}@{}}
+\toprule \textbf{Basis and Lean name} & \textbf{Inputs or conditions} & \textbf{Content} \\ \midrule
+\textcolor{teal}{\textbf{M}}\,\code{surplus} & Prefix k & Realized value less reservation cost \\
+\textcolor{teal}{\textbf{M}}\,\code{firstBest} & Whole market & Observe quality and discard negative gains \\
+\textcolor{teal}{\textbf{M}}\,\code{loss} & Selected trade & Benchmark less realized gains \\
+\textcolor{teal}{\textbf{M}}\,\code{negative} & Whole market & Absolute sum of negative trade gains \\
+\textcolor{teal}{\textbf{M}}\,\code{spread} & Prefix k & Reserve dispersion below the top reserve \\
+\textcolor{teal}{\textbf{M}}\,\code{buffer} & Prefix k & Revenue net of uniform top reserve \\
+\textcolor{teal}{\textbf{T}}\,\code{bufferTest} & Positive prefix & Buffer sign characterizes viability \\
+\textcolor{teal}{\textbf{T}}\,\code{spreadPos} & Any prefix & Reserve dispersion is nonnegative \\
+\textcolor{teal}{\textbf{T}}\,\code{survivorBuffer} & Selected prefix & Viability implies weakly positive buffer \\
+\textcolor{teal}{\textbf{T}}\,\code{decomposition} & Whole market & Full surplus plus negative part gives benchmark \\
+\textcolor{teal}{\textbf{T}}\,\code{bounds} & Whole market & Loss lies between zero and first best \\
+\textcolor{teal}{\textbf{T}}\,\code{lossIdentity} & Whole market & Exact gap from the dispersion bound \\
+\textcolor{teal}{\textbf{T}}\,\code{strictBound} & Best strictly below n & Full deficit gives strict inequality \\
+\textcolor{teal}{\textbf{T}}\,\code{collapseLoss} & Best equals zero & All attainable gains are lost \\
+\textcolor{teal}{\textbf{M}}\,\code{pair} & Real d below two & Two types with unit weights \\
+\textcolor{teal}{\textbf{T}}\,\code{sharpLoss} & Real d between zero and two & One survivor and slack exactly d \\
+\bottomrule\end{tabular}\par\normalsize\medskip
+\keynote{Akerlof1970}
+\newpage
+\section*{Assumption record $\cdot$ Competitive signaling}
+\textbf{Market fields.} \code{gap}, \code{low}, \code{high}, \code{prior} and \code{interior} encode $D>0$, $b<a$, $b>0$, $p>0$ and $p<1$. PBE fields \code{left} and \code{right} impose feasibility, \code{feasible} bounds wages, \code{pooled} and \code{reveals} impose Bayes pricing, and \code{optL} and \code{optH} quantify over all feasible deviations.
+\par\medskip\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}L{.253\linewidth}L{.258\linewidth}L{.411\linewidth}@{}}
+\toprule \textbf{Basis and Lean name} & \textbf{Inputs or conditions} & \textbf{Content} \\ \midrule
+\textcolor{teal}{\textbf{S}}\,\code{Market} & Two productivities & Positive gap, interior prior and ordered positive slopes \\
+\textcolor{teal}{\textbf{S}}\,\code{pool} & Prior and gap & Expected productivity relative to low \\
+\textcolor{teal}{\textbf{R}}\,\code{riley} & Gap and low cost & Low type indifferent to imitation \\
+\textcolor{teal}{\textbf{T}}\,\code{slopes} & Market & Positive low-type slope \\
+\textcolor{teal}{\textbf{T}}\,\code{singleCrossing} & Real x below y & Low type pays strictly more for the increment \\
+\textcolor{teal}{\textbf{T}}\,\code{poolBounds} & Market & Mean strictly between productivities \\
+\textcolor{teal}{\textbf{T}}\,\code{posterior} & Any real wage & Wage feasibility equals posterior feasibility \\
+\textcolor{teal}{\textbf{S}}\,\code{PBE} & Signals x and y, schedule w & Nonnegative signals, Bayes wages and both global optima \\
+\textcolor{teal}{\textbf{M}}\,\code{Outcome} & Signal pair & Some wage schedule supports the pair \\
+\textcolor{teal}{\textbf{T}}\,\code{outside} & PBE & Zero education guarantees nonnegative payoff \\
+\textcolor{teal}{\textbf{T}}\,\code{separating} & Distinct signals & Zero low signal and both incentive bounds \\
+\textcolor{teal}{\textbf{T}}\,\code{pooling} & Common signal & Feasibility and low-type cost ceiling \\
+\textcolor{teal}{\textbf{T}}\,\code{rileyFacts} & Market & Positive threshold with slack high incentive \\
+\textcolor{teal}{\textbf{T}}\,\code{rileyExists} & Market & Support by pessimistic unused wages \\
+\textcolor{teal}{\textbf{T}}\,\code{leastSignal} & Distinct supported signals & Riley lower bound \\
+\textcolor{teal}{\textbf{C}}\,\code{Intuitive} & Unused feasible signals & Strict dominance and singleton response tests \\
+\textcolor{teal}{\textbf{C}}\,\code{Reply} & Payoffs, signal and wage & Restrict wage to surviving types if any \\
+\textcolor{teal}{\textbf{T}}\,\code{replyTest} & PBE & Equivalence to deterring both after deletion \\
+\bottomrule\end{tabular}\par\normalsize\medskip
+\keynote{Spence1973}
+\newpage
+\section*{Assumption record $\cdot$ Refinement and welfare}
+\textbf{Domains.} Algebraic identities apply to real arguments as indicated. Their equilibrium uses require feasible signals and competitive support. The center can lie on path when the margin vanishes. Strict gain and strict exclusion are both essential.
+\par\medskip\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}L{.253\linewidth}L{.258\linewidth}L{.411\linewidth}@{}}
+\toprule \textbf{Basis and Lean name} & \textbf{Inputs or conditions} & \textbf{Content} \\ \midrule
+\textcolor{teal}{\textbf{M}}\,\code{margin} & Two real payoffs & Common slack of the two strict tests \\
+\textcolor{teal}{\textbf{M}}\,\code{center} & Two real payoffs & Equalizer signal \\
+\textcolor{teal}{\textbf{T}}\,\code{balance} & Two real payoffs & Both slacks at equalizer equal margin \\
+\textcolor{teal}{\textbf{T}}\,\code{sharpMargin} & Any real payoffs and signal & Unique maximum of the minimum slack \\
+\textcolor{teal}{\textbf{T}}\,\code{criterion} & PBE & Pass exactly for nonpositive margin \\
+\textcolor{teal}{\textbf{T}}\,\code{poolMargin} & Any common signal & Pool margin independent of signal \\
+\textcolor{teal}{\textbf{T}}\,\code{separationMargin} & Any high signal & Margin proportional to excess education \\
+\textcolor{teal}{\textbf{T}}\,\code{selection} & PBE & Criterion equivalent to Riley signals \\
+\textcolor{teal}{\textbf{T}}\,\code{uniqueOutcome} & Any pair & Refined support exactly at Riley \\
+\textcolor{teal}{\textbf{M}}\,\code{waste} & Signal pair & Expected real education cost \\
+\textcolor{teal}{\textbf{M}}\,\code{welfare} & Signal pair & Output less education cost \\
+\textcolor{teal}{\textbf{T}}\,\code{accounting} & Any pair & Exact gap from costless information \\
+\textcolor{teal}{\textbf{T}}\,\code{strictLoss} & Nonnegative signals & Strict loss iff some education is positive \\
+\textcolor{teal}{\textbf{T}}\,\code{efficientSeparator} & Distinct supported signals & Riley uniquely best among separators and strictly costly \\
+\textcolor{teal}{\textbf{T}}\,\code{excessIdentity} & Any high signal & Margin converts to excess separation cost \\
+\textcolor{teal}{\textbf{M}}\,\code{crossing} & Market & Pool signal matching Riley cost \\
+\textcolor{teal}{\textbf{T}}\,\code{crossingFacts} & Market & Crossing strictly inside pooling interval \\
+\textcolor{teal}{\textbf{T}}\,\code{welfareRank} & Any common signal & Weak welfare ranking at the crossing \\
+\bottomrule\end{tabular}\par\normalsize\medskip
+\keynote{Spence1973}

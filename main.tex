@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.96in,bottom=0.95in,left=1.12in,right=1.12in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,array,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How far does a market unravel?},pdfsubject={Finite adverse selection and costly job-market signaling}}
+\definecolor{ink}{HTML}{152F46}
+\definecolor{teal}{HTML}{007670}
+\definecolor{rust}{HTML}{B84424}
+\definecolor{muted}{HTML}{52697B}
+\definecolor{gridline}{HTML}{D9E3E9}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}INFORMATION ECONOMICS}
+\fancyhead[R]{\small\color{muted}Selection and signaling}
+\fancyfoot[R]{\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\code}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\sect}[1]{\newpage\section[#1]{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{teal}\bfseries #1}\quad}
+\newcommand{\reference}[1]{\par\medskip\noindent{\color{muted}\small Lean\quad\code{#1}}}
+\newcommand{\captiontext}[2]{\par\noindent{\small\color{muted}\textbf{Figure #1.} #2}\par}
+\newcommand{\keynote}[1]{\par\noindent{\footnotesize\color{muted}
+Names have prefix \code{Papers.#1}. A and S denote adaptations of Akerlof and Spence.
+R marks Riley terminology and C the Cho--Kreps test. M denotes a convention or construction.
+T marks a proved consequence. The full types appear in \code{statements.txt}.}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\FB}{\mathrm{FB}}
+\newcommand{\PBE}{\mathrm{PBE}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3.2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\tabcolsep}{5pt}
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{teal}INFORMATION ECONOMICS\hfill FORMAL THEORY}\par
+\vspace{7pt}\hrule height .65pt\vspace{20pt}
+\noindent{\Huge\bfseries\color{ink}How far does a market unravel?}\par
+\vspace{7pt}
+\noindent{\Large Finite adverse selection and the cost of credible signals}\par
+\vspace{12pt}
+\noindent\textbf{Abstract}\quad
+How many rounds of repricing can a lemons market take, and how much
+education can a signaling equilibrium waste? In an ordered finite market,
+a single scan of prefix means finds the greatest sustainable trade volume.
+The number of rounds needed to reach it equals the number of vertices
+in a longest path of price comparisons. A welfare identity separates the
+deficit at the initial price from the surplus left at the final cutoff.
+Both the time bound and the strict loss bound have explicit extremal families.
+In a two-type job market we compute the largest simultaneous slack with
+which a deviation discourages one type and attracts the other. This
+quantity is constant across pooling equilibria. Among separating
+equilibria it converts exactly to the cost of education in excess of
+the Riley level. The proofs cover real primitives in Lean 4.
+
+\lead{Two ways information can be costly}
+In a used-car market, a buyer willing to pay the average value of all cars
+can drive out owners of good cars. In a labor market, a worker can change
+that average by sending a signal. The resulting wage can reveal productivity
+perfectly while the resources used to earn it lower total welfare.
+
+These mechanisms raise different quantitative questions. The first
+concerns which trades disappear and how quickly. The second concerns
+what it costs to separate and how decisively an unused signal rules out
+a candidate outcome. We study the two models separately. Their common
+feature is a competitive price equal to a conditional mean.
+
+\lead{What is being formalized}
+Akerlof (1970, pp.~489--491) motivates the selection mechanism.
+We replace the continuum automobile example with a weighted finite
+population and specify simultaneous repricing. Spence (1973, pp.~358--363)
+motivates the wage rule and cost ordering. We generalize his numerical
+example and use weak best responses. The equilibrium refinement comes
+from subsequent work by Cho and Kreps (1987). The path formula, sharp
+families and quantitative deviation calculations below are derived for
+these specifications. We make no priority claim for the classical
+equilibrium conclusions.
+
+\medskip\noindent{\small\color{muted}\textbf{Keywords}\quad adverse selection,
+competitive wages, signaling, equilibrium refinement, Lean 4\par
+\textbf{JEL}\quad D82, D83, J31}
+
+\sect{Which sellers survive?}
+Index sellers by $i=1,\ldots,n$. Each class has mass $m_i>0$,
+reservation value $r_i$ and buyer value $v_i$. Both value sequences
+are weakly increasing in the same order. A seller accepts a price equal
+to her reservation value. A competitive, risk-neutral buyer pays the
+mean value of the offered goods. There is no capacity limit.
+
+For a prefix of length $k>0$ write
+\[
+ M_k=\sum_{i\le k}m_i,\qquad V_k=\sum_{i\le k}m_i v_i,\qquad
+ P_k=V_k/M_k,\qquad
+ F(k)=\max\bigl(\{0\}\cup\{j\le n:r_j\le P_k\}\bigr).
+\]
+The indices inside sums and price tests start at one. Set $F(0)=0$.
+The empty state is absorbing by convention. At a positive fixed
+point the buyers' price induces exactly the supply on which they based
+it. Hence a positive $k$ is fixed precisely when
+\[
+ r_k\le P_k\quad\text{and}\quad (k=n\ \text{or}\ P_k<r_{k+1}).
+\]
+In particular, a tie block of reservations cannot be split at a fixed point.
+
+\begin{theorem}[Greatest trade and the three regimes]
+Define $g=\max(\{0\}\cup\{1\le i\le n:r_i\le P_i\})$.
+Then $F(g)=g$ and every fixed point is at most $g$. For $n>0$,
+\begin{align*}
+ g=0 &\iff P_i<r_i\ \text{for every }1\le i\le n,\\
+ 0<g<n &\iff P_n<r_n\ \text{and some }i\text{ has }r_i\le P_i,\\
+ g=n &\iff r_n\le P_n .
+\end{align*}
+\end{theorem}
+\begin{proof}
+The mean $P_k$ is at most $v_k$. Adding a class of value
+$v_{k+1}\ge v_k$ can only increase it. Thus $F$ is monotone, including
+at zero. The weak price test at $i$ says exactly $i\le F(i)$.
+In particular $g\le F(g)$, so monotonicity gives $F(g)\le F(F(g))$.
+Maximality of $g$ now gives $F(g)\le g$. Every fixed point passes its
+own test. The three equivalences follow by inspecting the defining set.
+\end{proof}
+
+\lead{Why the first type matters}
+If $v_1\ge r_1$, the singleton prefix passes and total collapse is
+impossible. The continuous lemons example has no positive atom at the
+bottom. A finite version with nonnegative gains on every unit therefore
+cannot reproduce its total collapse. Allowing negative gains at the
+bottom makes the collapse test substantive. A failing bottom type alone
+does not suffice, since a larger pool can cover that deficit.
+
+\reference{priceMono, threshold, fixedTest, greatestFixed, collapse, partialTrade, full}
+
+\sect{A path formula for cascade depth}
+Set $k_0=n$ and $k_{t+1}=F(k_t)$. Write $d$ for the first $t$
+with $k_t=g$. Construct a directed graph on $\{g+1,\ldots,n\}$
+by drawing $i\to j$ whenever $j<i$ and $r_j\le P_i$.
+Edges describe all affordable lower cutoffs, including those that an
+actual repricing skips. A single vertex is a path with zero edges.
+
+\begin{theorem}[Exact depth]
+The endpoints of paths with $t$ edges are exactly the integers
+$g<j\le k_t$. Consequently $d$ equals the largest number of vertices
+on a path, with value zero for the empty graph. In particular $d\le n-g$.
+\end{theorem}
+\begin{proof}
+Above $g$, maximality forces $F(i)<i$, while monotonicity ensures
+$F(i)\ge g$. The orbit reaches $g$ within $n-g$ rounds and stays there.
+At $t=0$ every vertex is available. If $i$ is an endpoint at time $t$,
+then any successor $j$ satisfies $j\le F(i)\le F(k_t)$.
+Conversely, if $g<j\le F(k_t)$ then $k_t>g$ and $j<k_t$.
+By induction $k_t$ is an available endpoint and the edge to $j$
+extends its path. A path of $t$ edges thus exists exactly when $t<d$.
+\end{proof}
+
+\noindent\textbf{Attainment.}
+For unit masses, $r_i=i$ and $v_i=2i-3/2$, summation gives
+$P_i=i-1/2$. Each round removes one class, hence $g=0$ and $d=n$
+for every size. More generally, unit drops above $g$ give $d=n-g$.
+
+\begin{center}\input{cascade.tex}\end{center}
+\captiontext{1}{Eight unit masses, $r_i=i$ and values $(2,3,4,5,6,7,10,13)$.
+Left, the horizontal coordinate is the current prefix and the vertical coordinate is $F(k)$.
+Red points lie on the diagonal. Right, repricing from full trade reaches three sellers
+in three rounds. Round four confirms stability.}
+
+\lead{Multiplicity}
+At $k=2$ the mean is $5/2$, so two sellers also sustain trade.
+Starting with eight gives successive means $25/4,9/2,7/2,3$.
+The largest fixed point is selected by the starting condition.
+
+\reference{pathTest, exactDepth, depthBound, oneAtATime, stairPrice, sharpDepth}
+
+\sect{A sharp bound on foregone surplus}
+Let $C_k=\sum_{i\le k}m_i r_i$ and $S_k=V_k-C_k$. A planner
+observing quality can trade each unit independently. Denote the first
+best, the negative part of full trade, and the loss at the selected
+cutoff by
+\[
+ \FB=\sum_{i=1}^n m_i(v_i-r_i)_+,\qquad
+ N=\sum_{i=1}^n m_i(r_i-v_i)_+,\qquad L=\FB-S_g .
+\]
+Here $(z)_+=\max(z,0)$. The distinction between $S_n$ and $\FB$
+matters whenever some units would destroy surplus. For a positive
+prefix define
+\[
+ H_k=M_k r_k-C_k,\qquad B_k=V_k-M_k r_k,
+ \qquad S_k=H_k+B_k.
+\]
+All totals vanish at zero. The dispersion $H_k$ measures what sellers
+collect above reservation if paid the highest reservation in their
+prefix. The buffer $B_k$ measures how much buyer value remains after
+that payment. Viability is exactly $B_k\ge0$.
+
+\begin{theorem}[Loss with both price slacks]
+We have $0\le L\le\FB$, with $L=\FB$ at collapse. For all markets,
+\[
+ \boxed{\quad L+(-B_n)+B_g=N+H_n-H_g .\quad}
+\]
+If $g<n$, then $L<N+H_n-H_g$. The slack can be arbitrarily small
+even with positive trade.
+\end{theorem}
+\begin{proof}
+The identity $(z)_+=z+(-z)_+$ gives $\FB=S_n+N$.
+Substitute $S_n=H_n+B_n$ and $S_g=H_g+B_g$ to obtain the display.
+The full-information sum dominates any prefix surplus by taking positive
+parts and extending the sum. Also $H_g\ge0$ by reservation ordering
+and $B_g\ge0$ by viability. Thus $0\le S_g\le\FB$.
+When $g<n$, full supply fails strictly, giving $-B_n>0$.
+
+For sharpness take two unit masses, $r=(1,3)$ and $v=(1,5-\delta)$
+with $0<\delta<2$. Then $P_1=1$ and $P_2=3-\delta/2$.
+Only the first type trades. We get $L=2-\delta$ and
+$N+H_2-H_1=2$. Every positive slack below two is attained.
+\end{proof}
+
+\lead{Reading Figure 1}
+The eight types produce $14$ under full information and $3$ at the
+selected price. Here $H_8=28$, $H_3=3$, $B_8=-14$, $B_3=0$,
+and $N=0$. The strict bound is $25$. Its gap of $14$ comes entirely
+from the failure of the initial pool to cover the top reservation.
+
+\reference{bufferTest, bounds, lossIdentity, strictBound, collapseLoss, sharpLoss}
+
+\sect{Competitive wages and pure signaling}
+Normalize low productivity to zero and high productivity to $D>0$.
+The high type has probability $p\in(0,1)$. Both types can choose any
+education $e\ge0$. Education leaves output unchanged and costs $ae$
+for the low type and $be$ for the high type, with $0<b<a$.
+For $x<y$ the incremental cost $a(y-x)$ exceeds $b(y-x)$.
+This strict single crossing is the reason a more expensive message
+can identify the high type.
+
+A posterior high probability $q$ gives competitive wage $qD$. Thus
+the feasible wage interval is $[0,D]$, and every feasible wage has
+posterior $q=w/D$. Denote the prior wage by $P=pD$.
+A pure perfect Bayesian equilibrium (PBE) consists of nonnegative
+signals $(x,y)$ and a feasible wage schedule $w$. Bayes pricing gives
+$w(x)=P$ if $x=y$ and $(w(x),w(y))=(0,D)$ otherwise. With
+$u=w(x)-ax$ and $v=w(y)-by$, optimality requires
+\[
+  w(e)-ae\le u,\qquad w(e)-be\le v\qquad(e\ge0).
+\]
+Unused signals may have any posterior consistent with these inequalities.
+An outcome is a pair supported by some such schedule.
+
+\begin{theorem}[All pure outcomes]
+The separating outcomes are precisely
+\[
+ (0,y),\qquad R:=D/a\le y\le D/b .
+\]
+The pooling outcomes are precisely $(x,x)$ with $0\le x\le P/a$.
+The unique least-education separating pair is $(0,R)$.
+\end{theorem}
+\begin{proof}
+Zero education guarantees both types a nonnegative payoff.
+Under separation the low type earns $-ax$, forcing $x=0$.
+The low type must prefer zero to imitation, so $D\le ay$.
+The high type must prefer $y$ to zero, giving $by\le D$.
+Conversely pay $D$ at $y$ and zero elsewhere. The two inequalities
+then deter every deviation. In a pool the low type requires $ax\le P$,
+which also implies $bx\le P$. Paying $P$ at $x$ and zero elsewhere
+supports every such pair. Since $b<a$, the interval of separators
+contains $R$ and strictly larger signals.
+\end{proof}
+
+\lead{Endpoint convention}
+At $R$ the low type is indifferent to imitation. Weak optimality lets
+that type choose zero. Requiring strictly optimal education for both
+types would remove the lower separating endpoint used by the refinement.
+Spence's Table I corresponds to $D=1$, $a=1$, $b=1/2$ after subtracting
+one unit from each productivity.
+
+\reference{singleCrossing, posterior, outside, separating, pooling, rileyExists, leastSignal}
+
+\sect{A quantitative Intuitive Criterion}
+Consider an unused feasible signal $e$. Following Cho and Kreps
+(1987), delete a type if even the best feasible response gives it
+strictly less than its equilibrium payoff. The best wage is $D$ for
+either type. A type that can just break even remains eligible.
+
+\lead{Competitive replies after deletion}
+If both types survive, all wages in $[0,D]$ are available. If only
+one survives, competition pays its productivity. If neither survives,
+any wage deters both. The outcome passes when at every unused signal
+some remaining reply deters both types. The low-only case is harmless
+because $-ae\le0\le u$. With both eligible the wage zero also works.
+Thus failure occurs precisely when some unused $e\ge0$ satisfies
+\[
+ \underbrace{u-D+ae}_{A(e)}>0,\qquad
+ \underbrace{D-be-v}_{G(e)}>0.
+\]
+The first inequality excludes the low type. The second makes the
+resulting wage $D$ strictly attractive to the high type.
+The equivalence with the reply test is proved in \code{replyTest}.
+
+\begin{theorem}[Maximum common slack]
+For arbitrary real payoffs $u,v$, let
+\[
+ c=\frac{2D-u-v}{a+b},\qquad
+ Z=\frac{a(D-v)-b(D-u)}{a+b}.
+\]
+Then $\min\{A(e),G(e)\}\le Z$ for every real $e$, with equality
+exactly at $e=c$. At a PBE the Intuitive Criterion holds if and
+only if $Z\le0$.
+\end{theorem}
+\begin{proof}
+Direct substitution gives $A(c)=G(c)=Z$. Below $c$ the increasing
+function $A$ is strictly smaller than $Z$. Above $c$ the decreasing
+function $G$ is strictly smaller. Thus $Z\le0$ rules out every
+strict pair of inequalities.
+
+Conversely suppose $Z>0$. Since $u\le D$, the inequality $A(c)>0$
+forces $c>0$. It cannot equal the low signal $x$, because then
+$A(c)=w(x)-D\le0$. If it equals $y\ne x$, the high wage is $D$
+and $G(c)=0$, again impossible. Therefore the optimizer is a feasible
+unused signal and rejects the outcome.
+\end{proof}
+
+\lead{Why a strict test matters}
+At the boundary $Z=0$ no signal can make both tests strict.
+Treating an indifferent type as excluded would change the belief
+restriction. The maximum here is over the real line. Only when it
+is positive at equilibrium do we use the optimizer as an unused signal.
+
+\reference{Intuitive, Reply, replyTest, balance, sharpMargin, criterion}
+
+\sect{Why only the Riley outcome survives}
+Substituting equilibrium payoffs into the common slack gives two
+different ways to measure the force of a refinement.
+
+\begin{theorem}[Selection and excess spending]
+For every pure PBE, the margin is
+\[
+ Z_{\rm pool}=\frac{(a-b)(D-P)}{a+b},\qquad
+ Z_{\rm sep}(y)=\frac{ab}{a+b}(y-R)
+\]
+in the pooling and separating cases respectively. The unique surviving
+outcome is $(0,R)$. Writing $K(x,y)=(1-p)ax+pby$ for education cost,
+every separator satisfies
+\[
+ K(0,y)-K(0,R)=\frac{p(a+b)}a\,Z_{\rm sep}(y).
+\]
+\end{theorem}
+\begin{proof}
+Pooling gives $(u,v)=(P-ax,P-bx)$. The terms in $abx$ cancel
+in the numerator of $Z$. The remaining expression is strictly positive
+because $P<D$ and $a>b$. Separation gives $(u,v)=(0,D-by)$,
+yielding $b(ay-D)/(a+b)$. Feasibility requires $y\ge R$, so only
+$R$ has nonpositive margin. Its support was constructed above.
+Multiplication by $p(a+b)/a$ yields $pb(y-R)$, exactly the extra cost.
+\end{proof}
+
+\begin{center}\input{margin.tex}\end{center}
+\captiontext{2}{Education on the horizontal axis and payoff slack on the vertical axis.
+For $D=6$, $a=3$, $b=1$ and $y=4$, both tests are strict on the shaded interval
+$(2,4)$. The smaller of the two slacks peaks at $3/2$.}
+
+\lead{The same rejection margin can hide different costs}
+Set $p=1/2$ in Figure 2. The least-cost separation uses $R=2$.
+The separator $y=4$ wastes one additional unit per worker.
+Every pool has the same margin $3/2$ as that separator, including
+the zero-education pool. The conversion to excess expense is specific
+to separation. The criterion selects signals and wages on the path.
+A unique complete wage schedule is neither needed nor implied.
+
+\reference{poolMargin, separationMargin, selection, uniqueOutcome, excessIdentity}
+
+\sect{The welfare price of separation}
+When productivity is observable without education, expected surplus
+per worker is $P$. Transfers between firms and workers cancel.
+With purely costly education and all workers employed, welfare is
+\[
+ W(x,y)=(1-p)(-ax)+p(D-by)=P-K(x,y).
+\]
+For feasible signals both summands of $K$ are nonnegative and their
+coefficients are strictly positive. Consequently $W(x,y)<P$ exactly
+when $x>0$ or $y>0$. Every separating equilibrium loses surplus,
+including the least-cost one. Its shortfall is $pbD/a$.
+Since $K(0,y)$ increases strictly in $y$, Riley uniquely maximizes
+welfare among separating outcomes.
+
+\begin{theorem}[An interior welfare crossing]
+There is a pooling equilibrium with exactly the same welfare as Riley.
+Its education level is
+\[
+ x_*=\frac{pbR}{(1-p)a+pb},\qquad 0<x_*<P/a .
+\]
+A pool at $x$ weakly outperforms Riley if and only if $x\le x_*$.
+\end{theorem}
+\begin{proof}
+Pooling costs $[(1-p)a+pb]x$. Dividing the inequality that this
+cost is at most $pbR$ by the positive coefficient gives the test,
+with equality at $x_*$. Positivity is immediate. The upper endpoint
+is $P/a=pR$, and $x_*/(pR)=b/[(1-p)a+pb]<1$ by $b<a$ and $p<1$.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Outcome with $D=6,\ a=3,\ b=1,\ p=1/2$ & $(x,y)$ & $Z$ & $K$ & $W$\\
+\midrule
+Costless pool & $(0,0)$ & $3/2$ & 0 & 3\\
+Equal-cost pool & $(1/2,1/2)$ & $3/2$ & 1 & 2\\
+Highest pool & $(1,1)$ & $3/2$ & 2 & 1\\
+Riley separation & $(0,2)$ & 0 & 1 & 2\\
+Excess separation & $(0,4)$ & $3/2$ & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Scope of the welfare comparison}
+The pool at zero preserves all output despite withholding type
+information. A positive value of sorting across jobs, human capital
+created by education or a decision to leave the labor market could
+change the comparison. None enters the stated production technology.
+Unlike lost gains in the goods market, this loss is a resource cost
+paid on transactions that still occur.
+
+\reference{accounting, strictLoss, efficientSeparator, crossingFacts, welfareRank}
+
+\sect{Verification and interpretation}
+The Lean development uses real numbers for weights, prices, education
+and payoffs. Natural numbers index finite prefixes and iteration times.
+The order on seller values is a primitive assumption. Monotonicity of
+the conditional mean is proved from that order and positive masses.
+Competitive pricing is a model rule in both markets. The signaling
+game omits firms' strategic wage competition and restricts workers to
+pure strategies. No claim about mixed equilibria is required.
+
+\lead{Proof coverage}
+The two modules contain 58 named theorems. The assumption record
+links every definition, structure and theorem to its role. Each theorem
+was checked with Lean and Mathlib 4.33.1, and its axiom dependencies
+are recorded separately. They are propositional extensionality,
+classical choice and quotient soundness. The record distinguishes
+the adopted model from the original articles. In particular, neither
+the discrete time bound nor the payoff margin is attributed to them.
+
+\lead{Exact replay}
+The independent calculation enumerates $n=1,\ldots,4$ with ordered
+reservations in $\{1,2,3\}$, ordered values in $\{0,\ldots,4\}$ and
+individual weights in $\{1,2\}$. Of 19,990 markets, 8,960 collapse,
+4,498 trade partially and 6,532 trade fully. A dynamic program on
+price comparisons checks the depth against direct repricing.
+The program separately checks the empty population and both sharpness
+families at 32 parameter choices each.
+
+For signaling, the grid crosses four productivity gaps, three high
+slopes, three slope differences and four priors. Candidate signals
+include incentive endpoints, the welfare crossing and a uniform mesh.
+Among 37,952 ordered pairs, 760 pool and 1,056 separate in equilibrium.
+Exactly one pair in each of the 144 markets passes the refinement.
+The finite replay checks the figures and examples. The proofs apply
+without any grid restriction.
+
+\lead{References}\par
+{\small\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+Akerlof, G. A. (1970). The market for “lemons”: Quality uncertainty
+and the market mechanism. \emph{Quarterly Journal of Economics} 84, 488--500.
+\href{https://doi.org/10.2307/1879431}{doi:10.2307/1879431}.\par
+Cho, I.-K. and D. M. Kreps (1987). Signaling games and stable equilibria.
+\emph{Quarterly Journal of Economics} 102, 179--221.
+\href{https://doi.org/10.2307/1885060}{doi:10.2307/1885060}.\par
+MIT OpenCourseWare (2024). \href{https://ocw.mit.edu/courses/14.126-game-theory-spring-2024/mit14_126_s24_lecture_3_signaling.pdf}{Game Theory 14.126, Lecture 3, Signaling Games},
+slides 15--17. Two-type refinement and least-cost separation.\par
+Riley, J. G. (1979). Informational equilibrium. \emph{Econometrica} 47, 331--359.\par
+Spence, Michael (1973). Job market signaling. \emph{Quarterly Journal of Economics}
+87(3), 355--374. \href{https://doi.org/10.2307/1882010}{doi:10.2307/1882010}.\par}
+\input{tables.tex}
+\end{document}

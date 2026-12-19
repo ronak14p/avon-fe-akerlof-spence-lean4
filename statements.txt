@@ -1,0 +1,144 @@
+Papers.Akerlof1970.massPos (M : Papers.Akerlof1970.Market) {k : ℕ} (hk : 0 < k) : 0 < Papers.Akerlof1970.mass M k
+Papers.Akerlof1970.cash (M : Papers.Akerlof1970.Market) {k : ℕ} (hk : 0 < k) :
+  Papers.Akerlof1970.price M k * Papers.Akerlof1970.mass M k = Papers.Akerlof1970.total M M.v k
+Papers.Akerlof1970.priceCap (M : Papers.Akerlof1970.Market) {k : ℕ} (hk : 0 < k) : Papers.Akerlof1970.price M k ≤ M.v k
+Papers.Akerlof1970.priceMono (M : Papers.Akerlof1970.Market) {j k : ℕ} (hj : 0 < j) (le : j ≤ k) :
+  Papers.Akerlof1970.price M j ≤ Papers.Akerlof1970.price M k
+Papers.Akerlof1970.stepBound (M : Papers.Akerlof1970.Market) (i : ℕ) : Papers.Akerlof1970.step M i ≤ M.n
+Papers.Akerlof1970.threshold (M : Papers.Akerlof1970.Market) {i j : ℕ} (hj : j ≤ M.n) :
+  j ≤ Papers.Akerlof1970.step M i ↔ Papers.Akerlof1970.Accept M i j
+Papers.Akerlof1970.stepMono (M : Papers.Akerlof1970.Market) : Monotone (Papers.Akerlof1970.step M)
+Papers.Akerlof1970.fixedTest (M : Papers.Akerlof1970.Market) {i : ℕ} (hi : i ≤ M.n) :
+  Papers.Akerlof1970.step M i = i ↔ Papers.Akerlof1970.viable M i ∧ (i < M.n → ¬Papers.Akerlof1970.Accept M i (i + 1))
+Papers.Akerlof1970.bestSpec (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.best M ≤ M.n ∧
+    Papers.Akerlof1970.viable M (Papers.Akerlof1970.best M) ∧
+      ∀ i ≤ M.n, Papers.Akerlof1970.viable M i → i ≤ Papers.Akerlof1970.best M
+Papers.Akerlof1970.greatestFixed (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.step M (Papers.Akerlof1970.best M) = Papers.Akerlof1970.best M ∧
+    ∀ (i : ℕ), Papers.Akerlof1970.step M i = i → i ≤ Papers.Akerlof1970.best M
+Papers.Akerlof1970.collapse (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.best M = 0 ↔ ∀ (i : ℕ), 0 < i → i ≤ M.n → Papers.Akerlof1970.price M i < M.r i
+Papers.Akerlof1970.full (M : Papers.Akerlof1970.Market) (hn : 0 < M.n) :
+  Papers.Akerlof1970.best M = M.n ↔ M.r M.n ≤ Papers.Akerlof1970.price M M.n
+Papers.Akerlof1970.partialTrade (M : Papers.Akerlof1970.Market) (hn : 0 < M.n) :
+  0 < Papers.Akerlof1970.best M ∧ Papers.Akerlof1970.best M < M.n ↔
+    (∃ i, 0 < i ∧ i ≤ M.n ∧ M.r i ≤ Papers.Akerlof1970.price M i) ∧ Papers.Akerlof1970.price M M.n < M.r M.n
+Papers.Akerlof1970.bracket (M : Papers.Akerlof1970.Market) (t : ℕ) :
+  Papers.Akerlof1970.best M ≤ Papers.Akerlof1970.orbit M t ∧ Papers.Akerlof1970.orbit M t ≤ M.n
+Papers.Akerlof1970.drop (M : Papers.Akerlof1970.Market) {i : ℕ} (hi : i ≤ M.n) (h : Papers.Akerlof1970.best M < i) :
+  Papers.Akerlof1970.step M i < i
+Papers.Akerlof1970.stays (M : Papers.Akerlof1970.Market) {k t : ℕ}
+  (eq : Papers.Akerlof1970.orbit M t = Papers.Akerlof1970.best M) (le : t ≤ k) :
+  Papers.Akerlof1970.orbit M k = Papers.Akerlof1970.best M
+Papers.Akerlof1970.timeBound (M : Papers.Akerlof1970.Market) (t : ℕ) :
+  Papers.Akerlof1970.orbit M t = Papers.Akerlof1970.best M ∨ Papers.Akerlof1970.orbit M t + t ≤ M.n
+Papers.Akerlof1970.ends (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.orbit M (M.n - Papers.Akerlof1970.best M) = Papers.Akerlof1970.best M
+Papers.Akerlof1970.deadline (M : Papers.Akerlof1970.Market) {t : ℕ} :
+  Papers.Akerlof1970.depth M ≤ t ↔ Papers.Akerlof1970.orbit M t = Papers.Akerlof1970.best M
+Papers.Akerlof1970.depthBound (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.depth M ≤ M.n - Papers.Akerlof1970.best M
+Papers.Akerlof1970.pathTest (M : Papers.Akerlof1970.Market) (t j : ℕ) :
+  Papers.Akerlof1970.Path M t j ↔ Papers.Akerlof1970.best M < j ∧ j ≤ Papers.Akerlof1970.orbit M t
+Papers.Akerlof1970.exactDepth (M : Papers.Akerlof1970.Market) (t : ℕ) :
+  t < Papers.Akerlof1970.depth M ↔ ∃ j, Papers.Akerlof1970.Path M t j
+Papers.Akerlof1970.oneAtATime (M : Papers.Akerlof1970.Market)
+  (h : ∀ (i : ℕ), Papers.Akerlof1970.best M < i → i ≤ M.n → Papers.Akerlof1970.step M i = i - 1) :
+  Papers.Akerlof1970.depth M = M.n - Papers.Akerlof1970.best M
+Papers.Akerlof1970.stairPrice {i : ℕ} (n : ℕ) (hi : 0 < i) :
+  Papers.Akerlof1970.price (Papers.Akerlof1970.staircase n) i = ↑i - 1 / 2
+Papers.Akerlof1970.sharpDepth (n : ℕ) :
+  Papers.Akerlof1970.best (Papers.Akerlof1970.staircase n) = 0 ∧
+    Papers.Akerlof1970.depth (Papers.Akerlof1970.staircase n) = n
+Papers.Akerlof1970.bufferTest (M : Papers.Akerlof1970.Market) {i : ℕ} (hi : 0 < i) :
+  Papers.Akerlof1970.viable M i ↔ 0 ≤ Papers.Akerlof1970.buffer M i
+Papers.Akerlof1970.spreadPos (M : Papers.Akerlof1970.Market) (i : ℕ) : 0 ≤ Papers.Akerlof1970.spread M i
+Papers.Akerlof1970.survivorBuffer (M : Papers.Akerlof1970.Market) :
+  0 ≤ Papers.Akerlof1970.buffer M (Papers.Akerlof1970.best M)
+Papers.Akerlof1970.decomposition (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.firstBest M = Papers.Akerlof1970.surplus M M.n + Papers.Akerlof1970.negative M
+Papers.Akerlof1970.bounds (M : Papers.Akerlof1970.Market) :
+  0 ≤ Papers.Akerlof1970.loss M ∧ Papers.Akerlof1970.loss M ≤ Papers.Akerlof1970.firstBest M
+Papers.Akerlof1970.lossIdentity (M : Papers.Akerlof1970.Market) :
+  Papers.Akerlof1970.loss M + -Papers.Akerlof1970.buffer M M.n +
+      Papers.Akerlof1970.buffer M (Papers.Akerlof1970.best M) =
+    Papers.Akerlof1970.negative M + Papers.Akerlof1970.spread M M.n -
+      Papers.Akerlof1970.spread M (Papers.Akerlof1970.best M)
+Papers.Akerlof1970.strictBound (M : Papers.Akerlof1970.Market) (h : Papers.Akerlof1970.best M < M.n) :
+  Papers.Akerlof1970.loss M <
+    Papers.Akerlof1970.negative M + Papers.Akerlof1970.spread M M.n -
+      Papers.Akerlof1970.spread M (Papers.Akerlof1970.best M)
+Papers.Akerlof1970.collapseLoss (M : Papers.Akerlof1970.Market) (h : Papers.Akerlof1970.best M = 0) :
+  Papers.Akerlof1970.loss M = Papers.Akerlof1970.firstBest M
+Papers.Akerlof1970.sharpLoss {d : ℝ} (p : 0 < d) (h : d < 2) :
+  have T := Papers.Akerlof1970.pair d h;
+  Papers.Akerlof1970.best T = 1 ∧
+    Papers.Akerlof1970.loss T = 2 - d ∧
+      Papers.Akerlof1970.negative T + Papers.Akerlof1970.spread T T.n -
+          Papers.Akerlof1970.spread T (Papers.Akerlof1970.best T) =
+        2
+Papers.Spence1973.slopes (M : Papers.Spence1973.Market) : 0 < M.a
+Papers.Spence1973.singleCrossing (M : Papers.Spence1973.Market) {x y : ℝ} (h : x < y) :
+  M.b * y - M.b * x < M.a * y - M.a * x
+Papers.Spence1973.poolBounds (M : Papers.Spence1973.Market) :
+  0 < Papers.Spence1973.pool M ∧ Papers.Spence1973.pool M < M.D
+Papers.Spence1973.posterior (M : Papers.Spence1973.Market) (w : ℝ) : 0 ≤ w ∧ w ≤ M.D ↔ ∃ q, 0 ≤ q ∧ q ≤ 1 ∧ w = q * M.D
+Papers.Spence1973.outside {M : Papers.Spence1973.Market} {x y : ℝ} {w : ℝ → ℝ} (h : Papers.Spence1973.PBE M x y w) :
+  0 ≤ w x - M.a * x ∧ 0 ≤ w y - M.b * y
+Papers.Spence1973.separating {M : Papers.Spence1973.Market} {x y : ℝ} (ne : x ≠ y) :
+  Papers.Spence1973.Outcome M x y ↔ x = 0 ∧ M.D ≤ M.a * y ∧ M.b * y ≤ M.D
+Papers.Spence1973.pooling {M : Papers.Spence1973.Market} {x : ℝ} :
+  Papers.Spence1973.Outcome M x x ↔ 0 ≤ x ∧ M.a * x ≤ Papers.Spence1973.pool M
+Papers.Spence1973.rileyFacts (M : Papers.Spence1973.Market) :
+  0 < Papers.Spence1973.riley M ∧ M.a * Papers.Spence1973.riley M = M.D ∧ M.b * Papers.Spence1973.riley M < M.D
+Papers.Spence1973.rileyExists (M : Papers.Spence1973.Market) : Papers.Spence1973.Outcome M 0 (Papers.Spence1973.riley M)
+Papers.Spence1973.leastSignal {M : Papers.Spence1973.Market} {x y : ℝ} (ne : x ≠ y)
+  (h : Papers.Spence1973.Outcome M x y) : Papers.Spence1973.riley M ≤ y
+Papers.Spence1973.replyTest {M : Papers.Spence1973.Market} {x y : ℝ} {w : ℝ → ℝ} (h : Papers.Spence1973.PBE M x y w) :
+  Papers.Spence1973.Intuitive M x y w ↔
+    ∀ (e : ℝ),
+      0 ≤ e →
+        e ≠ x →
+          e ≠ y →
+            ∃ z,
+              Papers.Spence1973.Reply M (w x - M.a * x) (w y - M.b * y) e z ∧
+                z - M.a * e ≤ w x - M.a * x ∧ z - M.b * e ≤ w y - M.b * y
+Papers.Spence1973.balance (M : Papers.Spence1973.Market) (u v : ℝ) :
+  u - (M.D - M.a * Papers.Spence1973.center M u v) = Papers.Spence1973.margin M u v ∧
+    M.D - M.b * Papers.Spence1973.center M u v - v = Papers.Spence1973.margin M u v
+Papers.Spence1973.sharpMargin (M : Papers.Spence1973.Market) (u v e : ℝ) :
+  min (u - (M.D - M.a * e)) (M.D - M.b * e - v) ≤ Papers.Spence1973.margin M u v ∧
+    (min (u - (M.D - M.a * e)) (M.D - M.b * e - v) = Papers.Spence1973.margin M u v ↔
+      e = Papers.Spence1973.center M u v)
+Papers.Spence1973.criterion {M : Papers.Spence1973.Market} {x y : ℝ} {w : ℝ → ℝ} (h : Papers.Spence1973.PBE M x y w) :
+  Papers.Spence1973.Intuitive M x y w ↔ Papers.Spence1973.margin M (w x - M.a * x) (w y - M.b * y) ≤ 0
+Papers.Spence1973.poolMargin (M : Papers.Spence1973.Market) (x : ℝ) :
+  Papers.Spence1973.margin M (Papers.Spence1973.pool M - M.a * x) (Papers.Spence1973.pool M - M.b * x) =
+    (M.a - M.b) * (M.D - Papers.Spence1973.pool M) / (M.a + M.b)
+Papers.Spence1973.separationMargin (M : Papers.Spence1973.Market) (y : ℝ) :
+  Papers.Spence1973.margin M 0 (M.D - M.b * y) = M.b * (M.a * y - M.D) / (M.a + M.b)
+Papers.Spence1973.selection {M : Papers.Spence1973.Market} {x y : ℝ} {w : ℝ → ℝ} (h : Papers.Spence1973.PBE M x y w) :
+  Papers.Spence1973.Intuitive M x y w ↔ x = 0 ∧ y = Papers.Spence1973.riley M
+Papers.Spence1973.uniqueOutcome (M : Papers.Spence1973.Market) (x y : ℝ) :
+  (∃ w, Papers.Spence1973.PBE M x y w ∧ Papers.Spence1973.Intuitive M x y w) ↔ x = 0 ∧ y = Papers.Spence1973.riley M
+Papers.Spence1973.accounting (M : Papers.Spence1973.Market) (x y : ℝ) :
+  Papers.Spence1973.pool M - Papers.Spence1973.welfare M x y = Papers.Spence1973.waste M x y
+Papers.Spence1973.strictLoss {M : Papers.Spence1973.Market} {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+  Papers.Spence1973.welfare M x y < Papers.Spence1973.pool M ↔ 0 < x ∨ 0 < y
+Papers.Spence1973.efficientSeparator {M : Papers.Spence1973.Market} {x y : ℝ} (ne : x ≠ y)
+  (h : Papers.Spence1973.Outcome M x y) :
+  Papers.Spence1973.welfare M x y ≤ Papers.Spence1973.welfare M 0 (Papers.Spence1973.riley M) ∧
+    (Papers.Spence1973.welfare M x y = Papers.Spence1973.welfare M 0 (Papers.Spence1973.riley M) ↔
+        y = Papers.Spence1973.riley M) ∧
+      Papers.Spence1973.welfare M x y < Papers.Spence1973.pool M
+Papers.Spence1973.excessIdentity (M : Papers.Spence1973.Market) (y : ℝ) :
+  M.a * (Papers.Spence1973.waste M 0 y - Papers.Spence1973.waste M 0 (Papers.Spence1973.riley M)) =
+    M.p * (M.a + M.b) * Papers.Spence1973.margin M 0 (M.D - M.b * y)
+Papers.Spence1973.crossingFacts (M : Papers.Spence1973.Market) :
+  0 < Papers.Spence1973.crossing M ∧
+    M.a * Papers.Spence1973.crossing M < Papers.Spence1973.pool M ∧
+      Papers.Spence1973.Outcome M (Papers.Spence1973.crossing M) (Papers.Spence1973.crossing M)
+Papers.Spence1973.welfareRank (M : Papers.Spence1973.Market) (x : ℝ) :
+  Papers.Spence1973.welfare M 0 (Papers.Spence1973.riley M) ≤ Papers.Spence1973.welfare M x x ↔
+    x ≤ Papers.Spence1973.crossing M

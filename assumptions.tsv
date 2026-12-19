@@ -1,0 +1,90 @@
+table	declaration	kind	basis	source	condition	meaning	lean_source
+A1	Papers.Akerlof1970.Market	structure	A	Akerlof 1970 pp. 489-491	Ordered finite types	Positive masses and weakly increasing reserves and values	structure Market where n : ℕ m : ℕ → ℝ r : ℕ → ℝ v : ℕ → ℝ positive : ∀ i, 0 < m i reserve : Monotone r value : Monotone v
+A1	Papers.Akerlof1970.total	def	M	Model convention	Function and prefix	Mass-weighted sum over positive indices	def total (f : ℕ → ℝ) (k : ℕ) := ∑ i ∈ range k, M.m (i+1) * f (i+1)
+A1	Papers.Akerlof1970.mass	def	M	Model convention	Prefix	Cumulative weight without normalization	def mass (k : ℕ) := total M (fun _ => 1) k
+A1	Papers.Akerlof1970.price	def	A	Akerlof 1970 pp. 489-491	Positive prefix in economic use	Competitive mean of buyer values	def price (k : ℕ) := total M M.v k / mass M k
+A1	Papers.Akerlof1970.massPos	theorem	T	Derived here	Positive prefix	Denominator is strictly positive	theorem massPos {k : ℕ} (hk : 0 < k) : 0 < mass M k
+A1	Papers.Akerlof1970.cash	theorem	T	Derived here	Positive prefix	Revenue equals price times mass	theorem cash {k : ℕ} (hk : 0 < k) : price M k * mass M k = total M M.v k
+A1	Papers.Akerlof1970.priceCap	theorem	T	Derived here	Positive prefix	Last value bounds the mean	theorem priceCap {k : ℕ} (hk : 0 < k) : price M k ≤ M.v k
+A1	Papers.Akerlof1970.priceMono	theorem	T	Derived here	Positive j at most k	Mean increases weakly with inclusion	theorem priceMono {j k : ℕ} (hj : 0 < j) (le : j ≤ k) : price M j ≤ price M k
+A1	Papers.Akerlof1970.Accept	def	A	Akerlof 1970 pp. 489-491	Current i and target j	Zero always allowed, otherwise positive i and weak price test	def Accept (i j : ℕ) := j = 0 ∨ (0 < i ∧ M.r j ≤ price M i)
+A1	Papers.Akerlof1970.viable	def	M	Model convention	Prefix i	Top seller accepts the prefix price, or i is zero	def viable (i : ℕ) := Accept M i i
+A1	Papers.Akerlof1970.step	def	M	Model convention	Current prefix	Largest affordable index at most n	def step (i : ℕ) := Nat.findGreatest (Accept M i) M.n
+A1	Papers.Akerlof1970.best	def	M	Model convention	Whole market	Largest viable prefix at most n	def best := Nat.findGreatest (viable M) M.n
+A1	Papers.Akerlof1970.stepBound	theorem	T	Derived here	Any input	Supply cannot exceed population	theorem stepBound (i : ℕ) : step M i ≤ M.n
+A1	Papers.Akerlof1970.threshold	theorem	T	Derived here	Target j at most n	Membership equals the acceptance test	theorem threshold (hj : j ≤ M.n) : j ≤ step M i ↔ Accept M i j
+A1	Papers.Akerlof1970.stepMono	theorem	T	Derived here	Ordered inputs	Repricing preserves their order	theorem stepMono : Monotone (step M)
+A1	Papers.Akerlof1970.fixedTest	theorem	T	Derived here	Prefix i at most n	Viability and rejection of next seller if present	theorem fixedTest (hi : i ≤ M.n) : step M i = i ↔ viable M i ∧ (i < M.n → ¬Accept M i (i+1))
+A1	Papers.Akerlof1970.bestSpec	theorem	T	Derived here	Whole market	Feasibility, viability and maximality	theorem bestSpec : best M ≤ M.n ∧ viable M (best M) ∧ ∀ i, i ≤ M.n → viable M i → i ≤ best M
+A1	Papers.Akerlof1970.greatestFixed	theorem	T	Derived here	Whole market	Largest viable prefix is greatest fixed point	theorem greatestFixed : step M (best M) = best M ∧ ∀ i, step M i = i → i ≤ best M
+A1	Papers.Akerlof1970.collapse	theorem	T	Derived here	Whole market	Every nonempty prefix fails strictly	theorem collapse : best M = 0 ↔ ∀ i, 0 < i → i ≤ M.n → price M i < M.r i
+A1	Papers.Akerlof1970.full	theorem	T	Derived here	Positive n	Last seller accepts full mean	theorem full (hn : 0 < M.n) : best M = M.n ↔ M.r M.n ≤ price M M.n
+A1	Papers.Akerlof1970.partialTrade	theorem	T	Derived here	Positive n	Some prefix viable and full prefix fails	theorem partialTrade (hn : 0 < M.n) : 0 < best M ∧ best M < M.n ↔ (∃ i, 0 < i ∧ i ≤ M.n ∧ M.r i ≤ price M i) ∧ price M M.n < M.r M.n
+A2	Papers.Akerlof1970.orbit	def	M	Model convention	Round t	Start from all sellers and reprice	def orbit : ℕ → ℕ | 0 => M.n | t+1 => step M (orbit t)
+A2	Papers.Akerlof1970.bracket	theorem	T	Derived here	Any t	Iterates remain between best and n	theorem bracket (t : ℕ) : best M ≤ orbit M t ∧ orbit M t ≤ M.n
+A2	Papers.Akerlof1970.drop	theorem	T	Derived here	Best below i at most n	Strict decline above the greatest fixed point	theorem drop (hi : i ≤ M.n) (h : best M < i) : step M i < i
+A2	Papers.Akerlof1970.stays	theorem	T	Derived here	At best at t, k at least t	Persistence through round k	theorem stays (eq : orbit M t = best M) (le : t ≤ k) : orbit M k = best M
+A2	Papers.Akerlof1970.timeBound	theorem	T	Derived here	Any t	Already stable or at least t deletions	theorem timeBound (t : ℕ) : orbit M t = best M ∨ orbit M t + t ≤ M.n
+A2	Papers.Akerlof1970.ends	theorem	T	Derived here	Whole market	Population less survivors suffices	theorem ends : orbit M (M.n - best M) = best M
+A2	Papers.Akerlof1970.depth	def	M	Model convention	Whole market	First time at the selected prefix	def depth := Nat.find (show ∃ t, orbit M t = best M from ⟨_,ends M⟩)
+A2	Papers.Akerlof1970.deadline	theorem	T	Derived here	Any t	Time bound exactly when best reached	theorem deadline : depth M ≤ t ↔ orbit M t = best M
+A2	Papers.Akerlof1970.depthBound	theorem	T	Derived here	Whole market	Depth bounded by excluded count	theorem depthBound : depth M ≤ M.n - best M
+A2	Papers.Akerlof1970.Path	def	M	Model convention	Length t and endpoint j	Decreasing affordability edges above best	def Path : ℕ → ℕ → Prop | 0, j => best M < j ∧ j ≤ M.n | t+1, j => best M < j ∧ ∃ i, Path t i ∧ j < i ∧ M.r j ≤ price M i
+A2	Papers.Akerlof1970.pathTest	theorem	T	Derived here	Any t and j	Reachable endpoints fill the remaining interval	theorem pathTest (t j : ℕ) : Path M t j ↔ best M < j ∧ j ≤ orbit M t
+A2	Papers.Akerlof1970.exactDepth	theorem	T	Derived here	Any t	A path with t edges exists exactly before depth	theorem exactDepth (t : ℕ) : t < depth M ↔ ∃ j, Path M t j
+A2	Papers.Akerlof1970.oneAtATime	theorem	T	Derived here	Unit drops above best to n	Attainment of the excluded-count bound	theorem oneAtATime (h : ∀ i, best M < i → i ≤ M.n → step M i = i-1) : depth M = M.n - best M
+A2	Papers.Akerlof1970.staircase	def	M	Model convention	Any natural size	Unit weights and a linear value schedule	def staircase (n : ℕ) : Market where n := n m := fun _ => 1 r := fun i => i v := fun i => 2*(i : ℝ)-3/2 positive := fun _ => one_pos reserve := fun _ _ le => Nat.cast_le.mpr le value := by intro i j le linarith [show (i : ℝ) ≤ j from Nat.cast_le.mpr le]
+A2	Papers.Akerlof1970.stairPrice	theorem	T	Derived here	Positive prefix	Mean equals index less one half	theorem stairPrice (n : ℕ) (hi : 0 < i) : price (staircase n) i = (i : ℝ)-1/2
+A2	Papers.Akerlof1970.sharpDepth	theorem	T	Derived here	Any natural size	Total collapse in exactly n rounds	theorem sharpDepth (n : ℕ) : best (staircase n) = 0 ∧ depth (staircase n) = n
+A3	Papers.Akerlof1970.surplus	def	M	Model convention	Prefix k	Realized value less reservation cost	def surplus (k : ℕ) := total M M.v k - total M M.r k
+A3	Papers.Akerlof1970.firstBest	def	M	Model convention	Whole market	Observe quality and discard negative gains	def firstBest := total M (fun i => max (M.v i - M.r i) 0) M.n
+A3	Papers.Akerlof1970.loss	def	M	Model convention	Selected trade	Benchmark less realized gains	def loss := firstBest M - surplus M (best M)
+A3	Papers.Akerlof1970.negative	def	M	Model convention	Whole market	Absolute sum of negative trade gains	def negative := total M (fun i => max (M.r i - M.v i) 0) M.n
+A3	Papers.Akerlof1970.spread	def	M	Model convention	Prefix k	Reserve dispersion below the top reserve	def spread (k : ℕ) := M.r k * mass M k - total M M.r k
+A3	Papers.Akerlof1970.buffer	def	M	Model convention	Prefix k	Revenue net of uniform top reserve	def buffer (k : ℕ) := total M M.v k - M.r k * mass M k
+A3	Papers.Akerlof1970.bufferTest	theorem	T	Derived here	Positive prefix	Buffer sign characterizes viability	theorem bufferTest (hi : 0 < i) : viable M i ↔ 0 ≤ buffer M i
+A3	Papers.Akerlof1970.spreadPos	theorem	T	Derived here	Any prefix	Reserve dispersion is nonnegative	theorem spreadPos (i : ℕ) : 0 ≤ spread M i
+A3	Papers.Akerlof1970.survivorBuffer	theorem	T	Derived here	Selected prefix	Viability implies weakly positive buffer	theorem survivorBuffer : 0 ≤ buffer M (best M)
+A3	Papers.Akerlof1970.decomposition	theorem	T	Derived here	Whole market	Full surplus plus negative part gives benchmark	theorem decomposition : firstBest M = surplus M M.n + negative M
+A3	Papers.Akerlof1970.bounds	theorem	T	Derived here	Whole market	Loss lies between zero and first best	theorem bounds : 0 ≤ loss M ∧ loss M ≤ firstBest M
+A3	Papers.Akerlof1970.lossIdentity	theorem	T	Derived here	Whole market	Exact gap from the dispersion bound	theorem lossIdentity : loss M + (-buffer M M.n) + buffer M (best M) = negative M + spread M M.n - spread M (best M)
+A3	Papers.Akerlof1970.strictBound	theorem	T	Derived here	Best strictly below n	Full deficit gives strict inequality	theorem strictBound (h : best M < M.n) : loss M < negative M + spread M M.n - spread M (best M)
+A3	Papers.Akerlof1970.collapseLoss	theorem	T	Derived here	Best equals zero	All attainable gains are lost	theorem collapseLoss (h : best M = 0) : loss M = firstBest M
+A3	Papers.Akerlof1970.pair	def	M	Model convention	Real d below two	Two types with unit weights	def pair (d : ℝ) (hd : d < 2) : Market where n := 2 m := fun _ => 1 r := fun i => if i ≤ 1 then 1 else 3 v := fun i => if i ≤ 1 then 1 else 5-d positive := fun _ => one_pos reserve := by intro i j le dsimp only split <;> split <;> first | omega | norm_num value := by intro i j le dsimp only split <;> split <;> first | omega | linarith
+A3	Papers.Akerlof1970.sharpLoss	theorem	T	Derived here	Real d between zero and two	One survivor and slack exactly d	theorem sharpLoss {d : ℝ} (p : 0 < d) (h : d < 2) : let T := pair d h best T = 1 ∧ loss T = 2-d ∧ negative T + spread T T.n - spread T (best T) = 2
+S1	Papers.Spence1973.Market	structure	S	Spence 1973 pp. 358-363	Two productivities	Positive gap, interior prior and ordered positive slopes	structure Market where D : ℝ a : ℝ b : ℝ p : ℝ gap : 0 < D low : b < a high : 0 < b prior : 0 < p interior : p < 1
+S1	Papers.Spence1973.pool	def	S	Spence 1973 pp. 358-363	Prior and gap	Expected productivity relative to low	def pool := M.p * M.D
+S1	Papers.Spence1973.riley	def	R	Riley 1979 terminology and MIT 14.126 slide 17	Gap and low cost	Low type indifferent to imitation	def riley := M.D / M.a
+S1	Papers.Spence1973.slopes	theorem	T	Derived here	Market	Positive low-type slope	theorem slopes : 0 < M.a
+S1	Papers.Spence1973.singleCrossing	theorem	T	Derived here	Real x below y	Low type pays strictly more for the increment	theorem singleCrossing {x y : ℝ} (h : x < y) : M.b*y - M.b*x < M.a*y - M.a*x
+S1	Papers.Spence1973.poolBounds	theorem	T	Derived here	Market	Mean strictly between productivities	theorem poolBounds : 0 < pool M ∧ pool M < M.D
+S1	Papers.Spence1973.posterior	theorem	T	Derived here	Any real wage	Wage feasibility equals posterior feasibility	theorem posterior (w : ℝ) : (0 ≤ w ∧ w ≤ M.D) ↔ ∃ q : ℝ, 0 ≤ q ∧ q ≤ 1 ∧ w = q*M.D
+S1	Papers.Spence1973.PBE	structure	S	Spence 1973 pp. 358-363	Signals x and y, schedule w	Nonnegative signals, Bayes wages and both global optima	structure PBE (x y : ℝ) (w : ℝ → ℝ) : Prop where left : 0 ≤ x right : 0 ≤ y feasible : ∀ e, 0 ≤ e → 0 ≤ w e ∧ w e ≤ M.D pooled : x = y → w x = pool M reveals : x ≠ y → w x = 0 ∧ w y = M.D optL : ∀ e, 0 ≤ e → w e - M.a*e ≤ w x - M.a*x optH : ∀ e, 0 ≤ e → w e - M.b*e ≤ w y - M.b*y
+S1	Papers.Spence1973.Outcome	def	M	Model convention	Signal pair	Some wage schedule supports the pair	def Outcome (x y : ℝ) := ∃ w, PBE M x y w
+S1	Papers.Spence1973.outside	theorem	T	Derived here	PBE	Zero education guarantees nonnegative payoff	theorem outside (h : PBE M x y w) : 0 ≤ w x - M.a*x ∧ 0 ≤ w y - M.b*y
+S1	Papers.Spence1973.separating	theorem	T	Derived here	Distinct signals	Zero low signal and both incentive bounds	theorem separating (ne : x ≠ y) : Outcome M x y ↔ x = 0 ∧ M.D ≤ M.a*y ∧ M.b*y ≤ M.D
+S1	Papers.Spence1973.pooling	theorem	T	Derived here	Common signal	Feasibility and low-type cost ceiling	theorem pooling : Outcome M x x ↔ 0 ≤ x ∧ M.a*x ≤ pool M
+S1	Papers.Spence1973.rileyFacts	theorem	T	Derived here	Market	Positive threshold with slack high incentive	theorem rileyFacts (M : Market) : 0 < riley M ∧ M.a * riley M = M.D ∧ M.b * riley M < M.D
+S1	Papers.Spence1973.rileyExists	theorem	T	Derived here	Market	Support by pessimistic unused wages	theorem rileyExists (M : Market) : Outcome M 0 (riley M)
+S1	Papers.Spence1973.leastSignal	theorem	T	Derived here	Distinct supported signals	Riley lower bound	theorem leastSignal (ne : x ≠ y) (h : Outcome M x y) : riley M ≤ y
+S1	Papers.Spence1973.Intuitive	def	C	Cho and Kreps 1987 with MIT 14.126 slides 15-17	Unused feasible signals	Strict dominance and singleton response tests	def Intuitive (M : Market) (x y : ℝ) (w : ℝ → ℝ) : Prop := ∀ e, 0 ≤ e → e ≠ x → e ≠ y → (M.D - M.a*e < w x - M.a*x → M.D - M.b*e ≤ w y - M.b*y) ∧ (M.D - M.b*e < w y - M.b*y → 0 - M.a*e ≤ w x - M.a*x)
+S1	Papers.Spence1973.Reply	def	C	Cho and Kreps 1987 with MIT 14.126 slides 15-17	Payoffs, signal and wage	Restrict wage to surviving types if any	def Reply (M : Market) (u v e z : ℝ) : Prop := 0 ≤ z ∧ z ≤ M.D ∧ (M.D-M.a*e < u → v ≤ M.D-M.b*e → z = M.D) ∧ (M.D-M.b*e < v → u ≤ M.D-M.a*e → z = 0)
+S1	Papers.Spence1973.replyTest	theorem	T	Derived here	PBE	Equivalence to deterring both after deletion	theorem replyTest (h : PBE M x y w) : Intuitive M x y w ↔ ∀ e, 0 ≤ e → e ≠ x → e ≠ y → ∃ z, Reply M (w x-M.a*x) (w y-M.b*y) e z ∧ z-M.a*e ≤ w x-M.a*x ∧ z-M.b*e ≤ w y-M.b*y
+S2	Papers.Spence1973.margin	def	M	Model convention	Two real payoffs	Common slack of the two strict tests	def margin (M : Market) (u v : ℝ) := (M.a*(M.D-v) - M.b*(M.D-u))/(M.a+M.b)
+S2	Papers.Spence1973.center	def	M	Model convention	Two real payoffs	Equalizer signal	def center (M : Market) (u v : ℝ) := (2*M.D-u-v)/(M.a+M.b)
+S2	Papers.Spence1973.balance	theorem	T	Derived here	Two real payoffs	Both slacks at equalizer equal margin	theorem balance (M : Market) (u v : ℝ) : u - (M.D-M.a*center M u v) = margin M u v ∧ M.D-M.b*center M u v-v = margin M u v
+S2	Papers.Spence1973.sharpMargin	theorem	T	Derived here	Any real payoffs and signal	Unique maximum of the minimum slack	theorem sharpMargin (M : Market) (u v e : ℝ) : min (u - (M.D-M.a*e)) (M.D-M.b*e-v) ≤ margin M u v ∧ (min (u - (M.D-M.a*e)) (M.D-M.b*e-v) = margin M u v ↔ e = center M u v)
+S2	Papers.Spence1973.criterion	theorem	T	Derived here	PBE	Pass exactly for nonpositive margin	theorem criterion (h : PBE M x y w) : Intuitive M x y w ↔ margin M (w x-M.a*x) (w y-M.b*y) ≤ 0
+S2	Papers.Spence1973.poolMargin	theorem	T	Derived here	Any common signal	Pool margin independent of signal	theorem poolMargin (M : Market) (x : ℝ) : margin M (pool M-M.a*x) (pool M-M.b*x) = (M.a-M.b)*(M.D-pool M)/(M.a+M.b)
+S2	Papers.Spence1973.separationMargin	theorem	T	Derived here	Any high signal	Margin proportional to excess education	theorem separationMargin (M : Market) (y : ℝ) : margin M 0 (M.D-M.b*y) = M.b*(M.a*y-M.D)/(M.a+M.b)
+S2	Papers.Spence1973.selection	theorem	T	Derived here	PBE	Criterion equivalent to Riley signals	theorem selection (h : PBE M x y w) : Intuitive M x y w ↔ x = 0 ∧ y = riley M
+S2	Papers.Spence1973.uniqueOutcome	theorem	T	Derived here	Any pair	Refined support exactly at Riley	theorem uniqueOutcome (M : Market) (x y : ℝ) : (∃ w, PBE M x y w ∧ Intuitive M x y w) ↔ x = 0 ∧ y = riley M
+S2	Papers.Spence1973.waste	def	M	Model convention	Signal pair	Expected real education cost	def waste (M : Market) (x y : ℝ) := (1-M.p)*(M.a*x)+M.p*(M.b*y)
+S2	Papers.Spence1973.welfare	def	M	Model convention	Signal pair	Output less education cost	def welfare (M : Market) (x y : ℝ) := (1-M.p)*(0-M.a*x)+M.p*(M.D-M.b*y)
+S2	Papers.Spence1973.accounting	theorem	T	Derived here	Any pair	Exact gap from costless information	theorem accounting (M : Market) (x y : ℝ) : pool M - welfare M x y = waste M x y
+S2	Papers.Spence1973.strictLoss	theorem	T	Derived here	Nonnegative signals	Strict loss iff some education is positive	theorem strictLoss (hx : 0 ≤ x) (hy : 0 ≤ y) : welfare M x y < pool M ↔ 0 < x ∨ 0 < y
+S2	Papers.Spence1973.efficientSeparator	theorem	T	Derived here	Distinct supported signals	Riley uniquely best among separators and strictly costly	theorem efficientSeparator (ne : x ≠ y) (h : Outcome M x y) : welfare M x y ≤ welfare M 0 (riley M) ∧ (welfare M x y = welfare M 0 (riley M) ↔ y = riley M) ∧ welfare M x y < pool M
+S2	Papers.Spence1973.excessIdentity	theorem	T	Derived here	Any high signal	Margin converts to excess separation cost	theorem excessIdentity (M : Market) (y : ℝ) : M.a*(waste M 0 y - waste M 0 (riley M)) = M.p*(M.a+M.b)*margin M 0 (M.D-M.b*y)
+S2	Papers.Spence1973.crossing	def	M	Model convention	Market	Pool signal matching Riley cost	def crossing (M : Market) := M.p*(M.b*riley M)/((1-M.p)*M.a+M.p*M.b)
+S2	Papers.Spence1973.crossingFacts	theorem	T	Derived here	Market	Crossing strictly inside pooling interval	theorem crossingFacts (M : Market) : 0 < crossing M ∧ M.a * crossing M < pool M ∧ Outcome M (crossing M) (crossing M)
+S2	Papers.Spence1973.welfareRank	theorem	T	Derived here	Any common signal	Weak welfare ranking at the crossing	theorem welfareRank (M : Market) (x : ℝ) : welfare M 0 (riley M) ≤ welfare M x x ↔ x ≤ crossing M

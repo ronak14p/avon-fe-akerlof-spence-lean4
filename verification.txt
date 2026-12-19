@@ -1,0 +1,6 @@
+Markets 19990 | collapse 8960 | partial 4498 | full 6532
+Boundary tests | empty market | staircase sizes 1..32 | welfare slack 2^(-1)..2^(-32)
+Example | orbit [8, 6, 4, 3] | fixed [0, 2, 3] | loss 11 | cap 25
+Signals | 144 markets | 37952 profiles | 760 pooling | 1056 separating | 144 selected
+Example | separating y=4 | center 5/2 | margin 3/2 | excess waste 1
+PASS | exact rational checks and two vector figures
